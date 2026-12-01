@@ -4,11 +4,13 @@
 
 A GIS-based infrastructure intelligence project developed in QGIS to identify priority hydrants for inspection and maintenance using hydrant performance data, wildfire hazard exposure, and population impact metrics.
 
+![Project Map](images/final-layout.png)
+
 ---
 
 ## Project Overview
 
-Small water agencies often face limited resources for infrastructure inspection and maintenance. This project demonstrates how GIS can support data-driven decision making by identifying hydrants that should receive priority attention based on multiple risk factors.
+Small water agencies often face limited resources for infrastructure inspection and maintenance. This project demonstrates how GIS can support data-driven decision-making by identifying hydrants that should receive priority attention based on infrastructure performance, environmental risk, and community impact.
 
 The framework integrates:
 
@@ -17,13 +19,7 @@ The framework integrates:
 - Population impact
 - Spatial analysis and risk scoring
 
-The result is a prioritization model that supports proactive inspection planning and infrastructure management.
-
----
-
-## Final Map
-
-![Priority Inspection Framework](images/hydrant-prioritization-layout.png)
+The result is a prioritization model designed to support proactive inspection planning and infrastructure management.
 
 ---
 
@@ -31,14 +27,14 @@ The result is a prioritization model that supports proactive inspection planning
 
 Explore the interactive web map:
 
-➡️ **[Open Web Map](maps/webmap/index.html)**
+➡️ **[Launch Interactive Web Map](maps/webmap/index.html)**
 
 The interactive map allows users to:
 
 - Explore priority inspection hydrants
 - View wildfire hazard zones
 - Examine hydrant flow information
-- Investigate priority scores
+- Investigate prioritization scores
 
 ---
 
@@ -46,24 +42,58 @@ The interactive map allows users to:
 
 ### 1. Asset Inventory
 
-Loaded and analyzed approximately 2,000 hydrants within Santa Barbara County.
+Loaded and analyzed approximately 2,000 hydrants within Santa Barbara County using publicly available infrastructure data.
 
 ### 2. Hydrant Performance Analysis
 
-Hydrant flow rate information was analyzed to determine infrastructure importance.
+Hydrant flow rate information was assessed to evaluate infrastructure importance.
+
+Flow-based inspection scores were assigned using the following framework:
+
+| Flow Rate (GPM) | Score |
+|---------------|-------|
+| <500 | 1 |
+| 500-749 | 2 |
+| 750-999 | 3 |
+| 1000-1499 | 4 |
+| ≥1500 | 5 |
 
 ### 3. Wildfire Risk Assessment
 
 CAL FIRE Fire Hazard Severity Zones were integrated through spatial joins to identify hydrants located within wildfire-prone areas.
 
+Wildfire risk scores were assigned as follows:
+
+| Hazard Zone | Score |
+|------------|-------|
+| Coastal | 1 |
+| Coastal Interior | 3 |
+| Foothill Zone | 4 |
+| Extreme Foothill Zone | 5 |
+
 ### 4. Population Impact Analysis
 
-2020 U.S. Census Block Group population data was incorporated to account for community impact and service demand.
+2020 U.S. Census Block Group data was incorporated to account for community impact and service demand.
+
+Population scores were assigned using the following framework:
+
+| Population | Score |
+|-----------|-------|
+| <1,500 | 1 |
+| 1,500-2,999 | 2 |
+| ≥3,000 | 3 |
 
 ### 5. Prioritization Model
 
 A multi-factor scoring framework was developed to identify hydrants requiring prioritized inspection and maintenance.
 
+**Final Priority Score**
+
+```text
+Hydrant Performance Score
++ Wildfire Exposure Score
++ Population Impact Score
+```
 ---
 
 ## Key Findings
@@ -78,7 +108,7 @@ A multi-factor scoring framework was developed to identify hydrants requiring pr
 
 ### Key Insight
 
-Incorporating population impact significantly expanded the set of priority inspection hydrants, demonstrating how community-level considerations can influence infrastructure management decisions.
+The original infrastructure risk model identified 66 critical hydrants using flow capacity and wildfire exposure. After incorporating population impact metrics, the framework identified 170 priority inspection hydrants, demonstrating how community-level considerations can influence infrastructure maintenance decisions.
 
 ---
 
@@ -87,6 +117,7 @@ Incorporating population impact significantly expanded the set of priority inspe
 - QGIS
 - qgis2web
 - GitHub Pages
+- Spatial Analysis
 - Spatial Joins
 - Attribute Analysis
 - Cartographic Design
@@ -106,35 +137,23 @@ Incorporating population impact significantly expanded the set of priority inspe
 
 - GIS Analysis
 - Cartography
+- Spatial Analysis
 - Infrastructure Asset Management
-- Spatial Data Integration
-- Risk Assessment
+- Environmental Risk Assessment
+- Geospatial Data Integration
+- Decision Support Systems
 - Web Mapping
 - Public Sector GIS Applications
-- Decision Support Systems
 
 ---
-
-## Future Enhancements
-
-Potential future improvements include:
-
-- FEMA flood hazard integration
-- Asset age and condition data
-- Maintenance history analysis
-- Inspection route optimization
-- Utility network analysis
-
 ---
 
 ## Author
 
 **Owen Sylvia**
 
-GIS Analysis & Cartography
+Infrastructure Analysis & Cartography
 
-Software: QGIS & qgis2web
-
-Project Focus: Infrastructure Asset Management, Wildfire Risk Assessment, and Inspection Prioritization
-
----
+**Software:** QGIS & qgis2web  
+**Data Sources:** Santa Barbara Hydrant Inventory, CAL FIRE Fire Hazard Zones, U.S. Census Block Groups  
+**CRS:** WGS 84 (EPSG:4326)
