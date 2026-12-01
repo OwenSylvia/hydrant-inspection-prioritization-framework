@@ -27,7 +27,7 @@ The result is a prioritization model designed to support proactive inspection pl
 
 Explore the interactive web map:
 
-➡️ **[Launch Interactive Web Map](maps/webmap/index.html)**
+➡️ **[Launch Interactive Web Map](https://owensylvia.github.io/hydrant-inspection-prioritization-framework/)**
 
 The interactive map allows users to:
 
