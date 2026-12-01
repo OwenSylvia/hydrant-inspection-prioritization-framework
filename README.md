@@ -94,6 +94,8 @@ Hydrant Performance Score
 + Wildfire Exposure Score
 + Population Impact Score
 ```
+Priority scores were visualized using graduated symbology to evaluate the spatial distribution of hydrant risk across the study area. The resulting priority map was used to identify clusters of high-priority assets and support the selection of priority inspection hydrants.
+
 ---
 
 ## Key Findings
