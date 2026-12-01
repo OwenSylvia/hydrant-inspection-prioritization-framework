@@ -4,7 +4,7 @@
 
 A GIS-based infrastructure intelligence project developed in QGIS to identify priority hydrants for inspection and maintenance using hydrant performance data, wildfire hazard exposure, and population impact metrics.
 
-![Project Map](images/final-layout.png)
+![Priority Inspection Framework.png](images/final-layout.png)
 
 ---
 
